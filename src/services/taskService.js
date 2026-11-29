@@ -1,7 +1,7 @@
 import api from "./api";
 
-const createTask = async (projectId) => {
-  const response = await api.post(`/tasks/${projectId}`);
+const createTask = async (projectId, taskBody) => {
+  const response = await api.post(`/tasks/${projectId}`, taskBody);
 
   return response.data;
 };
