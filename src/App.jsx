@@ -8,6 +8,8 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import ProjectList from "./pages/projects/ProjectList";
 import CreateProject from "./pages/projects/CreateProject";
 import EditProject from "./pages/projects/EditProject";
+import CreateTask from "./pages/tasks/CreateTask";
+import EditTask from "./pages/tasks/EditTask";
 function App() {
   return (
     <div>
@@ -46,6 +48,22 @@ function App() {
           element={
             <ProtectedRoute>
               <EditProject />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/projects/:projectId/tasks/create"
+          element={
+            <ProtectedRoute>
+              <CreateTask />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/tasks/:taskId/edit"
+          element={
+            <ProtectedRoute>
+              <EditTask />
             </ProtectedRoute>
           }
         />
