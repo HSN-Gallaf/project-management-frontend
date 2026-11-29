@@ -10,6 +10,7 @@ import CreateProject from "./pages/projects/CreateProject";
 import EditProject from "./pages/projects/EditProject";
 import CreateTask from "./pages/tasks/CreateTask";
 import EditTask from "./pages/tasks/EditTask";
+import CalanderPage from "./pages/CalanderPage";
 function App() {
   return (
     <div>
@@ -64,6 +65,14 @@ function App() {
           element={
             <ProtectedRoute>
               <EditTask />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/projects/:projectId/calander"
+          element={
+            <ProtectedRoute>
+              <CalanderPage />
             </ProtectedRoute>
           }
         />
