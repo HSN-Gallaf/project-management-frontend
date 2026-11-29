@@ -1,0 +1,282 @@
+/* list */
+
+.filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.filters input {
+  max-width: 320px;
+}
+
+.filters select {
+  width: auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.projectCard {
+  display: block;
+  min-width: 0;
+  color: var(--ink);
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.projectCard:hover {
+  color: var(--ink);
+  border-color: #b7d9c4;
+  box-shadow: 0 8px 24px rgba(24, 30, 42, 0.08);
+  transform: translateY(-2px);
+}
+
+.top,
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.category {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.status {
+  padding: 3px 8px;
+  color: #686e78;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: #eef0f3;
+  border-radius: 999px;
+}
+
+.started {
+  color: #386aa8;
+  background: #eaf1fb;
+}
+
+.finished {
+  color: var(--accent-dark);
+  background: #e6f5ec;
+}
+
+.cancelled {
+  color: var(--danger);
+  background: #fff0ef;
+}
+
+.name {
+  margin-top: 14px;
+}
+
+.bottom {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* details */
+
+.meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.headerActions {
+  display: flex;
+  gap: 10px;
+}
+
+.summary {
+  display: grid;
+  gap: 20px;
+  margin-bottom: 36px;
+}
+
+.description {
+  max-width: 720px;
+  margin: 0;
+  color: var(--muted);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.facts span {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.overdue {
+  color: var(--danger);
+}
+
+.progressText {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+}
+
+.bar {
+  height: 8px;
+  overflow: hidden;
+  background: var(--line);
+  border-radius: 999px;
+}
+
+.fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.3s;
+}
+
+.tasksHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.tasksHead h2 {
+  margin: 0;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.toggle input {
+  width: auto;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(235px, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+  align-items: start;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.column {
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+  background: #eceef2;
+  border-radius: var(--radius);
+}
+
+.columnHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.count {
+  padding: 0 8px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--muted);
+  background: var(--surface);
+  border-radius: 999px;
+}
+
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .board { grid-template-columns: repeat(4, minmax(235px, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .board { grid-template-columns: repeat(4, minmax(235px, 1fr)); }
+
+  .facts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .filters {
+    flex-direction: column;
+  }
+
+  .filters input {
+    max-width: none;
+  }
+
+  .filters select {
+    width: 100%;
+  }
+}
+
+/* tabs */
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 8px;
+  padding-bottom: 2px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+}
+
+.tab,
+.tabActive {
+  flex: none;
+  padding: 10px 14px;
+  font: inherit;
+  font-weight: 500;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--ink);
+}
+
+.tabActive {
+  color: var(--accent-dark);
+  border-bottom-color: var(--accent);
+}
+
+.viewBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
