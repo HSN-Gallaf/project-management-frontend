@@ -1,5 +1,4 @@
 import api from "./api";
-
 const getStatistics = async () => {
   const response = await api.get("/statistics");
 
@@ -12,4 +11,10 @@ const getTasksStatus = async () => {
   return response.data;
 };
 
-export { getStatistics, getTasksStatus };
+const MyProjectProgress = async () => {
+  const response = await api.get("/statistics/project-progress");
+
+  return response.data;
+};
+
+export { getStatistics, getTasksStatus, MyProjectProgress };
