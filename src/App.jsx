@@ -69,7 +69,7 @@ function App() {
           }
         />
         <Route
-          path="/projects/:projectId/calander"
+          path="/calander"
           element={
             <ProtectedRoute>
               <CalanderPage />

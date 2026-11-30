@@ -6,6 +6,12 @@ const createTask = async (projectId, taskBody) => {
   return response.data;
 };
 
+const getAllTasks = async () => {
+  const response = await api.get(`/tasks`);
+
+  return response.data;
+};
+
 const getAllProjectTasks = async (projectId) => {
   const response = await api.get(`/tasks/${projectId}/all-tasks`);
 
@@ -38,6 +44,7 @@ const deleteOneTask = async (taskId) => {
 
 export {
   createTask,
+  getAllTasks,
   getAllProjectTasks,
   getOneTask,
   getMyProjectTasks,
