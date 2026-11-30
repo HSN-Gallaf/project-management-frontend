@@ -6,15 +6,16 @@ import SignInPage from "./pages/auth/SigninPage";
 import Dashboard from "./pages/Dashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
 import CalanderPage from "./pages/CalanderPage";
+import NotesPage from "./pages/NotesPage";
 
-import ProjectList from "./pages/projects/ProjectList"
-import ProjectDetails from "./pages/projects/ProjectDetails"
-import CreateProject from "./pages/projects/CreateProject"
-import EditProject from "./pages/projects/EditProject"
+import ProjectList from "./pages/projects/ProjectList";
+import ProjectDetails from "./pages/projects/ProjectDetails";
+import CreateProject from "./pages/projects/CreateProject";
+import EditProject from "./pages/projects/EditProject";
 
-import TaskDetails from "./pages/tasks/TaskDetails"
-import CreateTask from "./pages/tasks/CreateTask"
-import EditTask from "./pages/tasks/EditTask"
+import TaskDetails from "./pages/tasks/TaskDetails";
+import CreateTask from "./pages/tasks/CreateTask";
+import EditTask from "./pages/tasks/EditTask";
 function App() {
   return (
     <div>
@@ -96,7 +97,14 @@ function App() {
             </ProtectedRoute>
           }
         />
-
+        <Route
+          path="/notes"
+          element={
+            <ProtectedRoute>
+              <NotesPage />
+            </ProtectedRoute>
+          }
+        />
       </Routes>
     </div>
   );

@@ -1,53 +1,55 @@
-import api from "./api";
+import api from "./api"
+import { getMyProjects } from "./projectService"
 
-const createTask = async (projectId, taskBody) => {
-  const response = await api.post(`/tasks/${projectId}`, taskBody);
+async function createTask(projectId, taskBody) {
+  const response = await api.post(`/tasks/${projectId}`, taskBody)
+  return response.data
+}
 
-  return response.data;
-};
+async function getProjectTasks(projectId) {
+  const response = await api.get(`/tasks/${projectId}/all-tasks`)
+  return response.data
+}
 
-const getAllTasks = async () => {
-  const response = await api.get(`/tasks`);
+async function getMyProjectTasks(projectId) {
+  const response = await api.get(`/tasks/${projectId}/my-tasks`)
+  return response.data
+}
 
-  return response.data;
-};
+async function getAllTasks() {
+  try {
+    const response = await api.get("/tasks")
+    return response.data
+  } catch (error) {
+    if (error.response?.status !== 404) throw error
+  }
 
-const getAllProjectTasks = async (projectId) => {
-  const response = await api.get(`/tasks/${projectId}/all-tasks`);
+  const projects = await getMyProjects()
+  const projectTasks = await Promise.all(
+    projects.map((project) => getMyProjectTasks(project._id))
+  )
+  return projectTasks.flat()
+}
 
-  return response.data;
-};
+async function getTaskById(taskId) {
+  const response = await api.get(`/tasks/${taskId}`)
+  return response.data
+}
 
-const getOneTask = async (taskId) => {
-  const response = await api.get(`/tasks/${taskId}`);
+async function updateTaskById(taskId, taskBody) {
+  const response = await api.put(`/tasks/${taskId}`, taskBody)
+  return response.data
+}
 
-  return response.data;
-};
-
-const getMyProjectTasks = async (projectId) => {
-  const response = await api.get(`/tasks/${projectId}/my-tasks`);
-
-  return response.data;
-};
-
-const updateOneTask = async (taskId) => {
-  const response = await api.put(`/tasks/${taskId}`);
-
-  return response.data;
-};
-
-const deleteOneTask = async (taskId) => {
-  const response = await api.delete(`/tasks/${taskId}`);
-
-  return response.data;
-};
-
+async function deleteTaskById(taskId) {
+  await api.delete(`/tasks/${taskId}`)
+}
 export {
-  createTask,
-  getAllTasks,
-  getAllProjectTasks,
-  getOneTask,
-  getMyProjectTasks,
-  updateOneTask,
-  deleteOneTask,
+createTask,
+getAllTasks,
+getProjectTasks,
+getMyProjectTasks,
+getTaskById,
+updateTaskById,
+deleteTaskById,
 };

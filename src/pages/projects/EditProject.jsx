@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import { useParams, useNavigate } from "react-router"
-import { getOneProject, updateOneProject } from "../../services/projectService"
+import { getProjectById, updateProjectById } from "../../services/projectService"
 
 function EditProject() {
   const [error, setError] = useState("")
@@ -18,7 +18,7 @@ const navigate = useNavigate()
 const { projectId } = useParams()
 
 async function loadProject() {
-  const response = await getOneProject(projectId)
+  const response = await getProjectById(projectId)
   setFormData({
     name: response.name,
     description: response.description || "",
@@ -41,7 +41,7 @@ function handleChange(event) {
 async function handleSubmit(event) {
   event.preventDefault()
   try {
-    await updateOneProject(projectId, formData)
+    await updateProjectById(projectId, formData)
     navigate(`/projects/${projectId}`)
   } catch (err) {
     setError(err?.response?.data?.message)
