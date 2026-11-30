@@ -6,4 +6,10 @@ const getStatistics = async () => {
   return response.data;
 };
 
-export { getStatistics };
+const getTasksStatus = async () => {
+  const response = await api.get("/statistics/task-status");
+
+  return response.data;
+};
+
+export { getStatistics, getTasksStatus };
