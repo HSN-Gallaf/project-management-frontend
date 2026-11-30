@@ -9,11 +9,11 @@ import "@fullcalendar/react/skeleton.css";
 import "@fullcalendar/react/themes/monarch/theme.css";
 import "@fullcalendar/react/themes/monarch/palettes/green.css";
 
-import api from "../../services/api";
-import { getOneProject } from "../../services/projectService";
+import { getProjectById } from "../../services/projectService";
 import {
-  getAllProjectTasks,
-  deleteOneTask,
+  getProjectTasks,
+  updateTaskById,
+  deleteTaskById,
 } from "../../services/taskService";
 import { useAuth } from "../../context/AuthContext";
 
@@ -35,12 +35,12 @@ function ProjectDetails() {
 
   async function loadProject() {
     try {
-      const projectResponse = await getOneProject(projectId);
+      const projectResponse = await getProjectById(projectId);
       setProject(projectResponse);
 
       // only members can see the tasks
       if (projectResponse.members.includes(user._id)) {
-        const tasksResponse = await getAllProjectTasks(projectId);
+        const tasksResponse = await getProjectTasks(projectId);
         setTasks(tasksResponse);
       }
     } catch (err) {
@@ -53,7 +53,7 @@ function ProjectDetails() {
   }, [projectId]);
 
   async function handleStatusChange(task, newStatus) {
-    await api.put(`/tasks/${task._id}`, {
+    await updateTaskById(task._id, {
       name: task.name,
       description: task.description,
       priority: task.priority,
@@ -65,7 +65,7 @@ function ProjectDetails() {
   }
 
   async function handleDeleteTask(taskId) {
-    await deleteOneTask(taskId);
+    await deleteTaskById(taskId);
     loadProject();
   }
 
