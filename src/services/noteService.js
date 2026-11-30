@@ -1,39 +1,32 @@
-import api from "./api";
+import api from "./api"
 
-const createOneNote = async (taskId) => {
-  const response = await api.post(`/notes/${taskId}`);
+async function createNote(taskId, noteBody) {
+  const response = await api.post(`/notes/${taskId}`, noteBody)
+  return response.data
+}
 
-  return response.data;
-};
+async function getTaskNotes(taskId) {
+  const response = await api.get(`/notes/${taskId}`)
+  return response.data
+}
 
-const getAllTaskNotes = async (taskId) => {
-  const respones = await api.get(`/notes/${taskId}`);
+async function getMyNotes() {
+  const response = await api.get("/notes")
+  return response.data
+}
 
-  return respones.data;
-};
+async function updateNoteById(noteId, noteBody) {
+  const response = await api.put(`/notes/${noteId}`, noteBody)
+  return response.data
+}
 
-const getAllMyNotes = async () => {
-  const response = await api.get(`/notes`);
-
-  return response.data;
-};
-
-const updateOneNote = async (noteId) => {
-  const response = await api.put(`/notes/${noteId}`);
-
-  return response.data;
-};
-
-const deleteOneNote = async (noteId) => {
-  const response = await api.delete(`/notes/${noteId}`);
-
-  return response.data;
-};
-
+async function deleteNoteById(noteId) {
+  await api.delete(`/notes/${noteId}`)
+}
 export {
-  createOneNote,
-  getAllTaskNotes,
-  getAllMyNotes,
-  updateOneNote,
-  deleteOneNote,
+createNote,
+getTaskNotes,
+getMyNotes,
+updateNoteById,
+deleteNoteById,
 };

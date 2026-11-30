@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react"
 import { useParams, useNavigate } from "react-router"
-import api from "../../services/api"
-import { getOneTask } from "../../services/taskService"
+import { getTaskById, updateTaskById } from "../../services/taskService"
 
 function EditTask() {
   const [error, setError] = useState("")
@@ -19,7 +18,7 @@ const navigate = useNavigate()
 const { taskId } = useParams()
 
 async function loadTask() {
-  const response = await getOneTask(taskId)
+  const response = await getTaskById(taskId)
   setProjectId(response.project)
   setFormData({
     name: response.name,
@@ -42,7 +41,7 @@ function handleChange(event) {
 async function handleSubmit(event) {
   event.preventDefault()
   try {
-    await api.put(`/tasks/${taskId}`, formData)
+    await updateTaskById(taskId, formData)
     navigate(`/projects/${projectId}`)
   } catch (err) {
     setError(err?.response?.data?.message)

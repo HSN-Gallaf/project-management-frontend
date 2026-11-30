@@ -1,8 +1,7 @@
 import { useState, useEffect } from "react"
 import { useParams, Link } from "react-router"
-import api from "../../services/api"
-import { getOneTask } from "../../services/taskService"
-import { getAllTaskNotes, deleteOneNote } from "../../services/noteService"
+import { getTaskById } from "../../services/taskService"
+import { getTaskNotes, createNote, deleteNoteById } from "../../services/noteService"
 import { useAuth } from "../../context/AuthContext"
 
 function TaskDetails() {
@@ -19,10 +18,10 @@ const { user } = useAuth()
 
 async function loadTask() {
   try {
-    const taskResponse = await getOneTask(taskId)
+    const taskResponse = await getTaskById(taskId)
     setTask(taskResponse)
 
-    const notesResponse = await getAllTaskNotes(taskId)
+    const notesResponse = await getTaskNotes(taskId)
     setNotes(notesResponse)
   } catch (err) {
     setError(err?.response?.data?.message)
@@ -40,7 +39,7 @@ function handleChange(event) {
 async function handleSubmit(event) {
   event.preventDefault()
   try {
-    await api.post(`/notes/${taskId}`, formData)
+    await createNote(taskId, formData)
     setFormData({ title: "", content: "" })
     loadTask()
   } catch (err) {
@@ -49,7 +48,7 @@ async function handleSubmit(event) {
 }
 
 async function handleDeleteNote(noteId) {
-  await deleteOneNote(noteId)
+  await deleteNoteById(noteId)
   loadTask()
 }
 
