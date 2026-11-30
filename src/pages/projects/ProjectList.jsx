@@ -1,67 +1,60 @@
-import { useState, useEffect } from "react";
-import { Link } from "react-router";
-import { getMyProjects } from "../../services/projectService";
-import ProjectCard from "../../components/ProjectCard";
-import styles from "./Projects.module.css";
+import { useState, useEffect } from "react"
+import { Link } from "react-router"
+import { getMyProjects } from "../../services/projectService"
 
 function ProjectList() {
-  const [projects, setProjects] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+  const [projects, setProjects] = useState([])
 
-  useEffect(() => {
-    let active = true;
-    getMyProjects()
-      .then((response) => {
-        if (active) setProjects(response);
-      })
-      .catch((err) => {
-        console.error(err);
-        if (active) setError("Could not load your projects. Try again.");
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  return (
-    <main className="container page">
-      <div className="page-header">
-        <div>
-          <h1>Projects</h1>
-          <p>
-            {projects.length} {projects.length === 1 ? "project" : "projects"}{" "}
-            you are part of
-          </p>
-        </div>
-        <Link to="/projects/create" className="btn btn-primary">
-          Create project
-        </Link>
-      </div>
-
-      {error ? <p className="error">{error}</p> : null}
-
-      {loading && projects.length === 0 ? (
-        <div className="empty">
-          <p>Loading projects...</p>
-        </div>
-      ) : error && projects.length === 0 ? null : projects.length === 0 ? (
-        <div className="empty">
-          <p>No projects yet. Create one to get started.</p>
-        </div>
-      ) : (
-        <div className={styles.grid}>
-          {projects.map((oneProject) => (
-            <ProjectCard key={oneProject._id} project={oneProject} />
-          ))}
-        </div>
-      )}
-    </main>
-  );
+async function loadProjects() {
+  const response = await getMyProjects()
+  setProjects(response)
 }
 
-export default ProjectList;
+useEffect(() => {
+  loadProjects()
+}, [])
+
+return (
+<main >
+<div >
+  <div>
+    <h1>Projects</h1>
+    <p>{projects.length} projects you are part of</p>
+  </div>
+  <Link to="/projects/create" >
+    New project
+  </Link>
+</div>
+
+{projects.length === 0 ? (
+<div >
+  <p>No projects yet. Create one to get your team moving.</p>
+  <Link to="/projects/create" >
+    Create a project
+  </Link>
+</div>
+) : (
+<div >
+  {projects.map((oneProject) => (
+  <Link key={oneProject._id} to={`/projects/${oneProject._id}`} >
+  <div >
+    <span >{oneProject.category}</span>
+    <span >{oneProject.status}</span>
+  </div>
+
+  <h2 >{oneProject.name}</h2>
+  <p >{oneProject.description || "No description yet."}</p>
+
+  <div >
+    <span>Due {new Date(oneProject.dueDate).toLocaleDateString()}</span>
+    <span>{oneProject.members.length} members</span>
+  </div>
+  </Link>
+))}
+</div>
+)}
+</main>
+)
+}
+
+export default ProjectList
