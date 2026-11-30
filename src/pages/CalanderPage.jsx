@@ -9,20 +9,17 @@ import "@fullcalendar/react/themes/monarch/palettes/green.css";
 
 import styles from "./Calander.module.css";
 
-import { getMyProjectTasks } from "../services/taskService";
+import { getAllTasks } from "../services/taskService";
 
 import { useEffect, useState } from "react";
-import { useParams } from "react-router";
 
 const CalanderPage = () => {
-  const { projectId } = useParams();
-
   const [error, setError] = useState(null);
   const [tasks, setTasks] = useState([]);
 
   const loadMyProjectTasks = async () => {
     try {
-      const response = await getMyProjectTasks(projectId);
+      const response = await getAllTasks();
 
       setTasks(response);
     } catch (err) {
