@@ -1,48 +1,127 @@
-import { useState } from "react";
-import { useParams, useNavigate } from "react-router";
-import { createTask } from "../../services/taskService";
-import TaskForm from "../../components/TaskForm";
+import { useState } from "react"
+import { useParams, useNavigate } from "react-router"
+import { createTask } from "../../services/taskService"
 
 function CreateTask() {
+  const [error, setError] = useState("")
   const [formData, setFormData] = useState({
     name: "",
     description: "",
-    priority: "low",
     status: "pending",
+    priority: "low",
     startDate: "",
-    dueDate: "",
-  });
-  const [error, setError] = useState("");
-  const navigate = useNavigate();
-  const { projectId } = useParams();
+    dueDate: ""
+  })
 
-  async function handleSubmit(event) {
-    event.preventDefault();
-    try {
-      await createTask(projectId, formData);
-      navigate(`/projects/${projectId}`);
-    } catch (err) {
-      setError(err?.response?.data?.message || "Could not create the task.");
-    }
-  }
+const navigate = useNavigate()
+const { projectId } = useParams()
 
-  return (
-    <main className="container page">
-      <h1>Add task</h1>
-      <p className="back-link">The task will be assigned to you.</p>
-
-      <div className="card form-card">
-        <TaskForm
-          formData={formData}
-          setFormData={setFormData}
-          onSubmit={handleSubmit}
-          submitText="Add task"
-          error={error}
-          onCancel={() => navigate(`/projects/${projectId}`)}
-        />
-      </div>
-    </main>
-  );
+function handleChange(event) {
+  setFormData({ ...formData, [event.target.name]: event.target.value })
 }
 
-export default CreateTask;
+async function handleSubmit(event) {
+  event.preventDefault()
+  try {
+    await createTask(projectId, formData)
+    navigate(`/projects/${projectId}`)
+  } catch (err) {
+    setError(err?.response?.data?.message)
+  }
+}
+
+return (
+  <main >
+  <h1>Create Task</h1>
+
+<div >
+  <form  onSubmit={handleSubmit}>
+    <p >{error}</p>
+
+    <div >
+      <label htmlFor="name">Name</label>
+      <input 
+        type="text" 
+        id="name" 
+        name="name" 
+        value={formData.name} 
+        onChange={handleChange} 
+        required 
+      />
+    </div>
+    <div>
+      <label htmlFor="description">Description</label>
+      <textarea 
+        id="description" 
+        name="description" 
+        value={formData.description} 
+        onChange={handleChange} 
+      />
+    </div>
+    <div >
+      <div >
+        <label htmlFor="priority">Priority</label>
+        <select 
+          id="priority" 
+          name="priority" 
+          value={formData.priority} 
+          onChange={handleChange}
+        >
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+      <div >
+      <label htmlFor="status">Status</label>
+      <select 
+        id="status" 
+        name="status" 
+        value={formData.status} 
+        onChange={handleChange}
+      >
+        <option value="pending">To do</option>
+        <option value="started">In progress</option>
+        <option value="finished">Done</option>
+        <option value="cancelled">Cancelled</option>
+      </select>
+    </div>
+  </div>
+  <div >
+    <div >
+      <label htmlFor="startDate">Start date</label>
+      <input
+        type="date"
+        id="startDate"
+        name="startDate"
+        value={formData.startDate}
+        onChange={handleChange}
+        required
+      />
+    </div>
+    <div >
+      <label htmlFor="dueDate">Due date</label>
+      <input
+        type="date"
+        id="dueDate"
+        name="dueDate"
+        value={formData.dueDate}
+        onChange={handleChange}
+        required
+      />
+    </div>
+  </div>
+
+  <div >
+    <button >Add task</button>
+    <button type="button"  onClick={() => navigate(-1)}>
+      Cancel
+    </button>
+  </div>
+</form>
+</div>
+</main>
+)
+}
+
+export default CreateTask
