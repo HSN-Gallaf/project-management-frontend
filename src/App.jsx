@@ -5,12 +5,16 @@ import Homepage from "./pages/Homepage";
 import SignInPage from "./pages/auth/SigninPage";
 import Dashboard from "./pages/Dashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
-import ProjectList from "./pages/projects/ProjectList";
-import CreateProject from "./pages/projects/CreateProject";
-import EditProject from "./pages/projects/EditProject";
-import CreateTask from "./pages/tasks/CreateTask";
-import EditTask from "./pages/tasks/EditTask";
 import CalanderPage from "./pages/CalanderPage";
+
+import ProjectList from "./pages/projects/ProjectList"
+import ProjectDetails from "./pages/projects/ProjectDetails"
+import CreateProject from "./pages/projects/CreateProject"
+import EditProject from "./pages/projects/EditProject"
+
+import TaskDetails from "./pages/tasks/TaskDetails"
+import CreateTask from "./pages/tasks/CreateTask"
+import EditTask from "./pages/tasks/EditTask"
 function App() {
   return (
     <div>
@@ -24,6 +28,14 @@ function App() {
           element={
             <ProtectedRoute>
               <Dashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/calander"
+          element={
+            <ProtectedRoute>
+              <CalanderPage />
             </ProtectedRoute>
           }
         />
@@ -43,7 +55,14 @@ function App() {
             </ProtectedRoute>
           }
         />
-
+        <Route
+          path="/projects/:projectId"
+          element={
+            <ProtectedRoute>
+              <ProjectDetails />
+            </ProtectedRoute>
+          }
+        />
         <Route
           path="/projects/:projectId/edit"
           element={
@@ -52,11 +71,20 @@ function App() {
             </ProtectedRoute>
           }
         />
+
         <Route
           path="/projects/:projectId/tasks/create"
           element={
             <ProtectedRoute>
               <CreateTask />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/tasks/:taskId"
+          element={
+            <ProtectedRoute>
+              <TaskDetails />
             </ProtectedRoute>
           }
         />
@@ -68,14 +96,7 @@ function App() {
             </ProtectedRoute>
           }
         />
-        <Route
-          path="/calander"
-          element={
-            <ProtectedRoute>
-              <CalanderPage />
-            </ProtectedRoute>
-          }
-        />
+
       </Routes>
     </div>
   );

@@ -1,80 +1,146 @@
-import { useState, useEffect } from "react";
-import { useParams, useNavigate } from "react-router";
-import { getOneTask, updateOneTask } from "../../services/taskService";
-import TaskForm from "../../components/TaskForm";
-import Loading from "../../components/Loading";
-import { toInputDate } from "../../utils/format";
+import { useState, useEffect } from "react"
+import { useParams, useNavigate } from "react-router"
+import api from "../../services/api"
+import { getOneTask } from "../../services/taskService"
 
 function EditTask() {
-  const [formData, setFormData] = useState(null);
-  const [projectId, setProjectId] = useState("");
-  const [error, setError] = useState("");
+  const [error, setError] = useState("")
+  const [projectId, setProjectId] = useState("")
+  const [formData, setFormData] = useState({
+    name: "",
+    description: "",
+    status: "pending",
+    priority: "low",
+    startDate: "",
+    dueDate: ""
+  })
 
-  const navigate = useNavigate();
-  const { taskId } = useParams();
+const navigate = useNavigate()
+const { taskId } = useParams()
 
-  useEffect(() => {
-    let active = true;
-    getOneTask(taskId)
-      .then((response) => {
-        if (!active) return;
-        setProjectId(response.project);
-        setFormData({
-          name: response.name,
-          description: response.description || "",
-          priority: response.priority,
-          status: response.status,
-          startDate: toInputDate(response.startDate),
-          dueDate: toInputDate(response.dueDate),
-        });
-      })
-      .catch((err) => {
-        console.error(err);
-        if (active) setError("Could not load this task.");
-      });
-
-    return () => {
-      active = false;
-    };
-  }, [taskId]);
-
-  async function handleSubmit(event) {
-    event.preventDefault();
-    try {
-      await updateOneTask(taskId, formData);
-      navigate(`/projects/${projectId}`);
-    } catch (err) {
-      setError(err?.response?.data?.message || "Could not update the task.");
-    }
-  }
-
-  if (!formData) {
-    return error ? (
-      <main className="container page">
-        <p className="error">{error}</p>
-      </main>
-    ) : (
-      <Loading />
-    );
-  }
-
-  return (
-    <main className="container page">
-      <h1>Edit task</h1>
-      <p className="back-link">Only the person assigned to a task can change it.</p>
-
-      <div className="card form-card">
-        <TaskForm
-          formData={formData}
-          setFormData={setFormData}
-          onSubmit={handleSubmit}
-          submitText="Save changes"
-          error={error}
-          onCancel={() => navigate(`/projects/${projectId}`)}
-        />
-      </div>
-    </main>
-  );
+async function loadTask() {
+  const response = await getOneTask(taskId)
+  setProjectId(response.project)
+  setFormData({
+    name: response.name,
+    description: response.description || "",
+    status: response.status,
+    priority: response.priority,
+    startDate: response.startDate.slice(0, 10),
+    dueDate: response.dueDate.slice(0, 10)
+  })
 }
 
-export default EditTask;
+useEffect(() => {
+  loadTask()
+}, [taskId])
+
+function handleChange(event) {
+  setFormData({ ...formData, [event.target.name]: event.target.value })
+}
+
+async function handleSubmit(event) {
+  event.preventDefault()
+  try {
+    await api.put(`/tasks/${taskId}`, formData)
+    navigate(`/projects/${projectId}`)
+  } catch (err) {
+    setError(err?.response?.data?.message)
+  }
+}
+
+return (
+<main >
+  <h1>Edit Task</h1>
+
+<div>
+  <form  onSubmit={handleSubmit}>
+  <p>{error}</p>
+
+  <div>
+    <label htmlFor="name">Name</label>
+    <input 
+      type="text" 
+      id="name" 
+      name="name" 
+      value={formData.name} 
+      onChange={handleChange} 
+      required 
+      />
+  </div>
+  <div>
+    <label htmlFor="description">Description</label>
+    <textarea 
+      id="description" 
+      name="description" 
+      value={formData.description} 
+      onChange={handleChange} 
+    />
+  </div>
+  <div>
+    <div>
+      <label htmlFor="priority">Priority</label>
+      <select
+        id="priority" 
+        name="priority" 
+        value={formData.priority} 
+        onChange={handleChange}
+        >
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
+    </div>
+    <div>
+      <label htmlFor="status">Status</label>
+      <select
+        id="status" 
+        name="status" 
+        value={formData.status} 
+        onChange={handleChange}
+        >
+        <option value="pending">To do</option>
+        <option value="started">In progress</option>
+        <option value="finished">Done</option>
+        <option value="cancelled">Cancelled</option>
+      </select>
+    </div>
+  </div>
+  <div>
+    <div>
+      <label htmlFor="startDate">Start date</label>
+      <input
+        type="date"
+        id="startDate"
+        name="startDate"
+        value={formData.startDate}
+        onChange={handleChange}
+        required
+        />
+    </div>
+    <div>
+      <label htmlFor="dueDate">Due date</label>
+      <input
+        type="date"
+        id="dueDate"
+        name="dueDate"
+        value={formData.dueDate}
+        onChange={handleChange}
+        required
+        />
+    </div>
+  </div>
+
+  <div>
+    <button>Save changes</button>
+    <button type="button"  onClick={() => navigate(-1)}>
+      Cancel
+    </button>
+  </div>
+</form>
+</div>
+</main>
+)
+}
+
+export default EditTask
