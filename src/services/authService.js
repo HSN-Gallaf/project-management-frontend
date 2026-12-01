@@ -23,5 +23,16 @@ async function updateUser(userId, userBody) {
 function logout() {
   localStorage.removeItem("token")
 }
+async function getAllUsers() {
+  const response = await api.get("/auth/all-users")
+  return response.data
+}
 
-export { signUp, signIn, getCurrentUser, updateUser, logout }
+export { 
+  signUp,
+  signIn, 
+  getCurrentUser, 
+  updateUser, 
+  logout, 
+  getAllUsers 
+}

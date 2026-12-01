@@ -19,9 +19,20 @@ async function updateProjectById(projectId, projectBody) {
   const response = await api.put(`/projects/${projectId}`, projectBody)
   return response.data
 }
+async function getProjectMembers(projectId) {
+  const response = await api.get(`/projects/${projectId}/project-members`)
+  return response.data
+}
+
+async function updateMembers(projectId, memberIds) {
+  const response = await api.put(`/projects/${projectId}/update-memebers`, memberIds)
+  return response.data
+}
 export {
 createProject,
 getMyProjects,
 getProjectById,
 updateProjectById,
+getProjectMembers,
+updateMembers,
 };
