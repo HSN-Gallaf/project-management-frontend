@@ -1,0 +1,320 @@
+/* ---------- Projects ---------- */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* details */
+
+.project-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.project-header-actions {
+  display: flex;
+  gap: 10px;
+}
+.project-summary {
+  display: grid;
+  gap: 20px;
+  margin-bottom: 36px;
+}
+.project-description {
+  max-width: 720px;
+  margin: 0;
+  color: var(--muted);
+}
+.project-facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.project-facts span {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.project-progress-text {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+}
+.project-bar {
+  height: 8px;
+  overflow: hidden;
+  background: var(--line);
+  border-radius: 999px;
+}
+.project-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.3s;
+}
+
+@media (max-width: 1000px) {
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .project-board {
+    grid-template-columns: repeat(4, minmax(235px, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+  .project-board {
+    grid-template-columns: repeat(4, minmax(235px, 1fr));
+  }
+  .project-facts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* tabs */
+
+.project-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 8px;
+  padding-bottom: 2px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+}
+.project-tab,
+.project-tab-active {
+  flex: none;
+  padding: 10px 14px;
+  font: inherit;
+  font-weight: 500;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+.project-tab:hover {
+  color: var(--ink);
+}
+.project-tab-active {
+  color: var(--accent-dark);
+  border-bottom-color: var(--accent);
+}
+
+/* ---------- project card ---------- */
+.project-project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s,
+    border-color 0.15s;
+}
+.project-project-card:hover {
+  color: var(--ink);
+  border-color: #d3cfc5;
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+.project-project-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.project-project-category {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.project-project-name {
+  margin-bottom: 4px;
+}
+.project-project-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 3em;
+  margin-bottom: 14px;
+  font-size: 0.93rem;
+  color: var(--muted);
+}
+.project-project-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- board and table ---------- */
+
+/* ---------- board ---------- */
+
+.project-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(235px, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+  align-items: start;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+.project-column {
+  display: grid;
+  gap: 10px;
+  min-height: 90px;
+  padding: 10px;
+  background: #eceef2;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.project-column-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+.project-count {
+  padding: 0 8px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--muted);
+  background: var(--surface);
+  border-radius: 999px;
+}
+
+/* ---------- task card ---------- */
+.project-task-card {
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.project-task-mine {
+  border-left: 3px solid var(--accent);
+}
+.project-task-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.project-task-name {
+  margin: 0;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  word-break: break-word;
+}
+.project-task-description {
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.project-task-date {
+  margin-bottom: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.project-task-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.project-task-actions select {
+  flex: 1 0 100%;
+  min-width: 0;
+  padding: 5px 8px;
+  font-size: 0.85rem;
+  border-radius: 8px;
+}
+
+/* ---------- members ---------- */
+.project-members-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.project-members-head h2 {
+  margin: 0;
+}
+.project-member-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.project-member,
+.project-user-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.project-member strong,
+.project-user-option strong {
+  display: block;
+}
+.project-member-email {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.project-user-list {
+  display: grid;
+  gap: 4px;
+  margin: 12px 0;
+}
+.project-user-option {
+  padding: 8px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.project-user-option:hover {
+  background: var(--bg);
+}
+.project-user-option input {
+  width: auto;
+}
+@media (max-width: 1000px) {
+  .project-member-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .project-member-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.project-avatar-img {
+  object-fit: cover;
+}

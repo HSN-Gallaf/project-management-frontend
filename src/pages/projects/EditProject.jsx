@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react"
 import { useParams, useNavigate } from "react-router"
 import { getProjectById, updateProjectById } from "../../services/projectService"
+import "./projects.css";
 
 function EditProject() {
   const [error, setError] = useState("")
@@ -49,14 +50,14 @@ async function handleSubmit(event) {
 }
 
 return (
-<main >
+<main className="container page">
 <h1>Edit Project</h1>
 
-<div >
-<form  onSubmit={handleSubmit}>
-<p >{error}</p>
+<div className="card form-card">
+  <form className="form" onSubmit={handleSubmit}>
+    <p className="error">{error}</p>
 
-<div >
+<div className="field">
   <label htmlFor="name">Name</label>
   <input 
     type="text" 
@@ -67,7 +68,7 @@ return (
     required 
     />
 </div>
-<div >
+<div className="field">
   <label htmlFor="description">Description</label>
   <textarea 
     id="description" 
@@ -76,8 +77,8 @@ return (
     onChange={handleChange} 
     />
 </div>
-<div >
-<div >
+<div className="form-row">
+<div className="field">
   <label htmlFor="category">Category</label>
   <select 
     id="category" 
@@ -93,7 +94,7 @@ return (
     <option value="other">Other</option>
   </select>
 </div>
-<div >
+<div className="field">
   <label htmlFor="priority">Priority</label>
   <select 
     id="priority" 
@@ -107,8 +108,8 @@ return (
   </select>
 </div>
 </div>
-<div >
-  <div >
+<div className="form-row">
+  <div className="field">
   <label htmlFor="startDate">Start date</label>
   <input
     type="date"
@@ -119,7 +120,7 @@ return (
     required
     />
 </div>
-<div >
+<div className="field">
   <label htmlFor="dueDate">Due date</label>
   <input
     type="date"
@@ -131,7 +132,7 @@ return (
     />
 </div>
 </div>
-<div >
+<div className="field">
   <label htmlFor="status">Status</label>
   <select 
     id="status" 
@@ -146,7 +147,7 @@ return (
   </select>
 </div>
 
-<div >
+<div className="form-actions">
   <button >Save changes</button>
   <button type="button"  onClick={() => navigate(-1)}>
     Cancel
