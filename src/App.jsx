@@ -7,6 +7,7 @@ import Dashboard from "./pages/Dashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
 import CalanderPage from "./pages/CalanderPage";
 import NotesPage from "./pages/NotesPage";
+import ProfilePage from "./pages/ProfilePage";
 
 import ProjectList from "./pages/projects/ProjectList";
 import ProjectDetails from "./pages/projects/ProjectDetails";
@@ -102,6 +103,14 @@ function App() {
           element={
             <ProtectedRoute>
               <NotesPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/profile"
+          element={
+            <ProtectedRoute>
+              <ProfilePage />
             </ProtectedRoute>
           }
         />

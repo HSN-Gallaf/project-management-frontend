@@ -142,6 +142,7 @@ function ProjectDetails() {
           <div>
             <button onClick={() => setTab("board")}>Board</button>
             <button onClick={() => setTab("calendar")}>Calendar</button>
+            
           </div>
 
           <p>{error}</p>
