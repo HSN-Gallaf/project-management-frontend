@@ -22,6 +22,7 @@ import {
 } from "../../services/taskService";
 import { useAuth } from "../../context/AuthContext";
 import "./projects.css";
+import { showToast } from "../../components/showToast";
 
 const STATUSES = [
   { value: "pending", label: "To do" },
@@ -42,6 +43,9 @@ function ProjectDetails() {
 
   const { projectId } = useParams();
   const { user } = useAuth();
+
+  const notifyDelete = () =>
+    showToast("Project Deleted Successfully", "#dc2626");
 
   async function loadProject() {
     try {
@@ -77,6 +81,8 @@ function ProjectDetails() {
 
   async function handleDeleteTask(taskId) {
     await deleteTaskById(taskId);
+    notifyDelete();
+
     loadProject();
   }
 
