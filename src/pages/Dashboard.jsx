@@ -7,7 +7,6 @@ import {
 } from "../services/dashboardService";
 
 import ProgressBar from "react-bootstrap/ProgressBar";
-import "bootstrap/dist/css/bootstrap.min.css";
 
 import { progressBarFormula } from "../utils/progressBarFormula";
 import { PieChart } from "@mui/x-charts/PieChart";

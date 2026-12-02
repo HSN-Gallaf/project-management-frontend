@@ -4,6 +4,7 @@ import { getTaskById } from "../../services/taskService"
 import { getTaskNotes, createNote, deleteNoteById } from "../../services/noteService"
 import { useAuth } from "../../context/AuthContext"
 import "../projects/projects.css";
+import "./tasks.css";
 
 function TaskDetails() {
   const [task, setTask] = useState(null)
