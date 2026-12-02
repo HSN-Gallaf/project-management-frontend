@@ -129,8 +129,8 @@ return (
       </div>
 
       <div className="form-actions">
-        <button>Create project</button>
-        <button type="button" onClick={() => navigate(-1)}>
+        <button className="btn btn-primary">Create project</button>
+        <button className="btn" type="button" onClick={() => navigate(-1)}>
           Cancel
         </button>
       </div>

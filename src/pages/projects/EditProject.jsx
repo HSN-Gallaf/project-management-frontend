@@ -148,8 +148,8 @@ return (
 </div>
 
 <div className="form-actions">
-  <button >Save changes</button>
-  <button type="button"  onClick={() => navigate(-1)}>
+  <button className="btn btn-primary">Save changes</button>
+  <button className="btn" type="button" onClick={() => navigate(-1)}>
     Cancel
   </button>
 </div>
