@@ -48,10 +48,33 @@ function ProfilePage() {
 
   function handleImageChange(event) {
     const file = event.target.files[0];
+    event.target.value = "";
     if (!file) return;
 
+    if (!file.type.startsWith("image/")) {
+      setImageError("Please choose an image file");
+      return;
+    }
+
     const reader = new FileReader();
-    reader.onload = () => saveImage(reader.result);
+    reader.onload = () => {
+      const image = new Image();
+      image.onload = () => {
+        // make the image a small 256x256 square so it is saved easily
+        const canvas = document.createElement("canvas");
+        canvas.width = 256;
+        canvas.height = 256;
+        const size = Math.min(image.width, image.height);
+        const x = (image.width - size) / 2;
+        const y = (image.height - size) / 2;
+        canvas
+          .getContext("2d")
+          .drawImage(image, x, y, size, size, 0, 0, 256, 256);
+        saveImage(canvas.toDataURL("image/jpeg", 0.8));
+      };
+      image.onerror = () => setImageError("This image could not be read");
+      image.src = reader.result;
+    };
     reader.readAsDataURL(file);
   }
 
