@@ -166,6 +166,41 @@
   border-top: 1px solid var(--line);
 }
 
+/* ---------- Project filters ---------- */
+
+.project-filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.project-filters input {
+  flex: 1;
+  min-width: 0;
+}
+
+.project-filters select {
+  width: 250px;
+  flex-shrink: 0;
+}
+
+/* Responsive */
+
+@media (max-width: 640px) {
+  .project-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .project-filters input,
+  .project-filters select {
+    width: 100%;
+    max-width: none;
+  }
+}
+
 /* ---------- board and table ---------- */
 
 /* ---------- board ---------- */
