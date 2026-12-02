@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { Link, useNavigate } from "react-router"
 import { signUp } from "../../services/authService"
+import "./auth.css";
 
 function Signup() {
   const navigate = useNavigate()
@@ -38,16 +39,16 @@ function isFormInvalid() {
 }
 
 return (
-<main>
-<div>
+<main className="container auth-wrapper">
+<div className="auth-box">
 <h1>Create your account</h1>
-<p >Free to start</p>
+<p className="auth-subtitle">Free to start</p>
 
-<form  onSubmit={handleSubmit}>
-<p >{error}</p>
+<form className="form" onSubmit={handleSubmit}>
+<p className="error">{error}</p>
 
-<div>
-  <div>
+<div className="form-row">
+  <div className="field">
     <label htmlFor="firstName">First name</label>
     <input
       type="text"
@@ -59,7 +60,7 @@ return (
       />
     </div>
 
-    <div>
+    <div className="field">
       <label htmlFor="lastName">Last name</label>
       <input 
       type="text" 
@@ -72,7 +73,7 @@ return (
     </div>
   </div>
 
-    <div>
+    <div className="field">
       <label htmlFor="username">Email</label>
       <input 
       type="email" 
@@ -84,7 +85,7 @@ return (
       />
     </div>
 
-    <div>
+    <div className="field">
       <label htmlFor="password">Password</label>
       <input
         type="password"
@@ -97,7 +98,7 @@ return (
         />
     </div>
 
-    <div>
+    <div className="field">
       <label htmlFor="confirm">Confirm password</label>
       <input
         type="password"
@@ -109,12 +110,12 @@ return (
         />
     </div>
 
-    <button  disabled={isFormInvalid() || submitting}>
+    <button className="btn btn-primary auth-submit" disabled={isFormInvalid() || submitting}>
       {submitting ? "Creating account..." : "Create account"}
     </button>
 </form>
 
-<p>
+<p className="auth-switch">
   Already have an account? <Link to="/sign-in">Sign in</Link>
 </p>
 </div>
