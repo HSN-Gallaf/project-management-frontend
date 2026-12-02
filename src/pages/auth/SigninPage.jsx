@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router";
 
 import { signIn } from "../../services/authService";
 import { useAuth } from "../../context/AuthContext";
+import "./auth.css";
 
 const SignInForm = () => {
 const { setUser } = useAuth();
@@ -36,15 +37,15 @@ async function handleSubmit(event) {
 }
 
 return (
-<main >
-<div >
+<main className="container auth-wrapper">
+<div className="auth-box">
 <h1>Welcome back</h1>
-<p >Sign in to see your projects.</p>
+<p className="auth-subtitle">Sign in to see your projects.</p>
 
-<form  autoComplete="off" onSubmit={handleSubmit}>
-<p >{error}</p>
+<form className="form" autoComplete="off" onSubmit={handleSubmit}>
+<p className="error">{error}</p>
 
-<div >
+<div className="field">
   <label htmlFor="username">Email</label>
   <input
     type="email"
@@ -57,7 +58,7 @@ return (
     />
 </div>
 
-<div >
+<div className="field">
   <label htmlFor="password">Password</label>
   <input
     type="password"
@@ -70,12 +71,12 @@ return (
     />
 </div>
 
-<button  disabled={submitting}>
+<button className="btn btn-primary auth-submit" disabled={submitting}>
   {submitting ? "Signing in..." : "Sign in"}
 </button>
 </form>
 
-<p >
+<p className="auth-switch">
   New here? <Link to="/sign-up">Create an account</Link>
 </p>
 </div>
