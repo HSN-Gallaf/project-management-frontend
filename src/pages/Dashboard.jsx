@@ -62,7 +62,7 @@ function Dashboard({}) {
     <main className="container page">
       <div className={styles.header}>
         <div>
-          <h1>Good morning, {user.username}</h1>
+          <h1>Good morning, {user.firstName + " " + user.lastName}</h1>
           <p>Here is your work at a glance.</p>
         </div>
       </div>
