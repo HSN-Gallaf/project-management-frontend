@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
-import { updateUser } from "../services/authService";
+import { updateUser, getAllUsers } from "../services/authService";
 import "./ProfilePage.css";
 
 function ProfilePage() {
@@ -14,6 +14,25 @@ function ProfilePage() {
     username: user.username,
     profileImage: user.profileImage,
   });
+
+  useEffect(() => {
+    async function loadImage() {
+      try {
+        const users = await getAllUsers();
+        const me = users.find((oneUser) => oneUser._id === user._id);
+        if (me && me.profileImage) {
+          setUser({ ...user, profileImage: me.profileImage });
+          setFormData((oldData) => ({
+            ...oldData,
+            profileImage: me.profileImage,
+          }));
+        }
+      } catch (err) {
+        setImageError(err?.response?.data?.message);
+      }
+    }
+    loadImage();
+  }, []);
 
   function handleChange(event) {
     setError("");
