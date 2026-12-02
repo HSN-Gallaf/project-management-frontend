@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router";
 import { getMyNotes, deleteNoteById } from "../services/noteService";
+import "./NotesPage.css";
 
 function NotesPage() {
   const [notes, setNotes] = useState([]);
@@ -20,8 +21,8 @@ function NotesPage() {
   }
 
   return (
-    <main>
-      <div>
+    <main className="container page">
+      <div className="page-header">
         <div>
           <h1>Notes</h1>
           <p>Your notes</p>
@@ -29,20 +30,20 @@ function NotesPage() {
       </div>
 
       {notes.length === 0 ? (
-        <div>
+        <div className="empty">
           <p>No notes yet</p>
         </div>
       ) : (
-        <div>
+        <div className="notes-grid">
           {notes.map((oneNote) => (
-            <div key={oneNote._id}>
+            <div className="card notes-note-card" key={oneNote._id}>
               <h3>{oneNote.title}</h3>
-              <p>{oneNote.content}</p>
-              <div>
+              <p className="notes-note-content">{oneNote.content}</p>
+              <div className="notes-note-foot">
                 <span>{new Date(oneNote.updatedAt).toLocaleDateString()}</span>
                 <div>
-                  <Link to={`/tasks/${oneNote.task}`}>Task</Link>{" "}
-                  <button onClick={() => handleDelete(oneNote._id)}>
+                  <Link className="btn btn-small" to={`/tasks/${oneNote.task}`}>Task</Link>{" "}
+                  <button className="btn btn-small btn-danger" onClick={() => handleDelete(oneNote._id)}>
                     Delete
                   </button>
                 </div>
