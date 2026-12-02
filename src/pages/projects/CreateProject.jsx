@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 import { createProject } from "../../services/projectService";
 import "./projects.css";
 import toast from "react-hot-toast";
+import { showToast } from "../../components/showToast";
 function CreateProject() {
   const [error, setError] = useState("");
   const [formData, setFormData] = useState({
@@ -17,15 +18,7 @@ function CreateProject() {
   const navigate = useNavigate();
 
   const notifyCreate = () =>
-    toast("Project Created Successfully", {
-      style: {
-        background: "#16a34a",
-        color: "#ffffff",
-        fontWeight: "600",
-        borderRadius: "8px",
-        padding: "12px 16px",
-      },
-    });
+    showToast("Project Created Successfully", "#16a34a");
 
   function handleChange(event) {
     setFormData({ ...formData, [event.target.name]: event.target.value });

@@ -6,6 +6,7 @@ import {
 } from "../../services/projectService";
 import "./projects.css";
 import toast from "react-hot-toast";
+import { showToast } from "../../components/showToast";
 
 function EditProject() {
   const [error, setError] = useState("");
@@ -20,16 +21,7 @@ function EditProject() {
   });
 
   const navigate = useNavigate();
-  const notifyEdit = () =>
-    toast("Project Updated Successfully", {
-      style: {
-        background: "#4b5563", // Gray
-        color: "#ffffff",
-        fontWeight: "600",
-        borderRadius: "8px",
-        padding: "12px 16px",
-      },
-    });
+  const notifyEdit = () => showToast("Project Updated Successfully", "#4b5563");
 
   const { projectId } = useParams();
 
