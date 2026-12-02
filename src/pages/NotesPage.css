@@ -1,0 +1,45 @@
+/* NotesPage */
+.notes-new-note {
+  display: grid;
+  gap: 12px;
+  max-width: 640px;
+  margin-bottom: 32px;
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.notes-note-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.notes-note-card h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  word-break: break-word;
+}
+
+.notes-note-content {
+  flex: 1;
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--muted);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.notes-note-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
