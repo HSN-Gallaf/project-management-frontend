@@ -31,6 +31,13 @@ async function updateMembers(projectId, memberIds) {
   );
   return response.data;
 }
+
+const deleteOneProject = async (projectId) => {
+  const response = await api.delete(`/projects/${projectId}`);
+
+  return response.data;
+};
+
 export {
   createProject,
   getMyProjects,
@@ -38,4 +45,5 @@ export {
   updateProjectById,
   getProjectMembers,
   updateMembers,
+  deleteOneProject,
 };

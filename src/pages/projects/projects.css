@@ -58,6 +58,12 @@
   transition: width 0.3s;
 }
 
+.delete-project-btn {
+  display: flex;
+  justify-content: end;
+  margin-top: -20px;
+}
+
 @media (max-width: 1000px) {
   .project-grid {
     grid-template-columns: repeat(2, 1fr);

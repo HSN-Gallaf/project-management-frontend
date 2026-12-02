@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useParams, Link } from "react-router";
+import { useParams, Link, useNavigate } from "react-router";
 import { Calendar } from "@fullcalendar/react";
 import themePlugin from "@fullcalendar/react/themes/monarch";
 import timeGridPlugin from "@fullcalendar/react/timegrid";
@@ -10,6 +10,7 @@ import "@fullcalendar/react/themes/monarch/theme.css";
 import "@fullcalendar/react/themes/monarch/palettes/green.css";
 
 import {
+  deleteOneProject,
   getProjectById,
   getProjectMembers,
   updateMembers,
@@ -23,7 +24,6 @@ import {
 import { useAuth } from "../../context/AuthContext";
 import "./projects.css";
 import { showToast } from "../../components/showToast";
-
 const STATUSES = [
   { value: "pending", label: "To do" },
   { value: "started", label: "In progress" },
@@ -43,6 +43,7 @@ function ProjectDetails() {
 
   const { projectId } = useParams();
   const { user } = useAuth();
+  const navigate = useNavigate();
 
   const notifyDelete = () =>
     showToast("Project Deleted Successfully", "#dc2626");
@@ -62,6 +63,15 @@ function ProjectDetails() {
       setError(err?.response?.data?.message);
     }
   }
+
+  const handleDeleteProject = async () => {
+    try {
+      const response = await deleteOneProject(projectId);
+      navigate("/projects");
+    } catch (err) {
+      console.log(err);
+    }
+  };
 
   useEffect(() => {
     loadProject();
@@ -130,7 +140,6 @@ function ProjectDetails() {
       <Link className="back-link" to="/projects">
         ← Back to projects
       </Link>
-
       <div className="page-header">
         <div>
           <h1>{project.name}</h1>
@@ -161,7 +170,6 @@ function ProjectDetails() {
           ) : null}
         </div>
       </div>
-
       <div className="card project-summary">
         <p className="project-description">
           {project.description || "No description yet."}
@@ -199,6 +207,16 @@ function ProjectDetails() {
           </div>
         </div>
       </div>
+      {tasks.length === 0 && project.owner == user._id ? (
+        <div className="delete-project-btn">
+          <button
+            className="btn btn-small btn-danger"
+            onClick={handleDeleteProject}
+          >
+            Delete Project
+          </button>
+        </div>
+      ) : null}
 
       {isMember ? (
         <>
