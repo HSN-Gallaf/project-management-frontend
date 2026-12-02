@@ -3,6 +3,7 @@ import { useParams, Link } from "react-router"
 import { getTaskById } from "../../services/taskService"
 import { getTaskNotes, createNote, deleteNoteById } from "../../services/noteService"
 import { useAuth } from "../../context/AuthContext"
+import "../projects/projects.css";
 
 function TaskDetails() {
   const [task, setTask] = useState(null)
@@ -55,36 +56,36 @@ async function handleDeleteNote(noteId) {
 if (!task) return <p >{error}</p>
 
 return (
-<main >
-<Link to={`/projects/${task.project}`} >
+<main className="container page">
+<Link className="back-link" to={`/projects/${task.project}`} >
   ← Back to project
 </Link>
 
-<div>
+<div className="page-header">
   <div>
     <h1>{task.name}</h1>
     <p>
-      <span >{task.status}</span>{" "}
-      <span >{task.priority}</span>
+      <span className={`badge badge-${task.status}`}>{task.status}</span>{" "}
+      <span className={`badge badge-${task.priority}`}>{task.priority}</span>
     </p>
   </div>
   {task.assignedTo === user._id ? (
-    <Link to={`/tasks/${taskId}/edit`} >
+    <Link className="btn" to={`/tasks/${taskId}/edit`} >
       Edit task
     </Link>
   ) : null}
 </div>
 
-<div >
+<div className="card">
   <p>{task.description || "No description yet."}</p>
-  <p>
+  <p className="help-text">
     {new Date(task.startDate).toLocaleDateString()} to {new Date(task.dueDate).toLocaleDateString()}
   </p>
 </div>
 
 <h2 style={{ marginTop: 32 }}>Notes</h2>
-<form  onSubmit={handleSubmit}>
-  <p>{error}</p>
+<form className="card task-new-note" onSubmit={handleSubmit}>
+  <p className="error">{error}</p>
   <input 
     type="text" 
     name="title" 
@@ -101,19 +102,19 @@ return (
     required
     />
   <div>
-    <button >Add note</button>
+    <button className="btn btn-primary">Add note</button>
   </div>
 </form>
 
-<div>
+<div className="task-notes-grid">
   {notes.map((oneNote) => (
-    <div key={oneNote._id} >
+    <div className="card task-note-card" key={oneNote._id} >
       <h3>{oneNote.title}</h3>
-      <p>{oneNote.content}</p>
-      <div>
+      <p className="task-note-content">{oneNote.content}</p>
+      <div className="task-note-foot">
         <span>{new Date(oneNote.updatedAt).toLocaleDateString()}</span>
         {oneNote.user === user._id ? (
-          <button  onClick={() => handleDeleteNote(oneNote._id)}>
+          <button className="btn btn-small btn-danger" onClick={() => handleDeleteNote(oneNote._id)}>
             Delete
           </button>
         ) : null}

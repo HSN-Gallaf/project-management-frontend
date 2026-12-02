@@ -17,10 +17,10 @@ function Navbar() {
 
         {user ? (
           <div>
-            <Link to="/dashboard">Me view</Link>
+            <Link to="/dashboard">My view</Link>
             <Link to="/projects">Projects</Link>
             <Link to="/notes">Notes</Link>
-            <Link to="/reports">Reports</Link>
+            <Link to="/calander">Calander</Link>
             <Link to="/profile">Profile</Link>
             <button onClick={handleLogout}>Sign Out</button>
           </div>
