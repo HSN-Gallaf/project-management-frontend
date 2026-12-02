@@ -2,9 +2,12 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router";
 import { getMyNotes, deleteNoteById } from "../services/noteService";
 import "./NotesPage.css";
+import { showToast } from "../components/showToast";
 
 function NotesPage() {
   const [notes, setNotes] = useState([]);
+
+  const notifyDelete = () => showToast("Note Deleted Successfully", "#dc2626");
 
   async function loadNotes() {
     const response = await getMyNotes();
@@ -17,6 +20,7 @@ function NotesPage() {
 
   async function handleDelete(noteId) {
     await deleteNoteById(noteId);
+    notifyDelete();
     loadNotes();
   }
 
@@ -42,8 +46,13 @@ function NotesPage() {
               <div className="notes-note-foot">
                 <span>{new Date(oneNote.updatedAt).toLocaleDateString()}</span>
                 <div>
-                  <Link className="btn btn-small" to={`/tasks/${oneNote.task}`}>Task</Link>{" "}
-                  <button className="btn btn-small btn-danger" onClick={() => handleDelete(oneNote._id)}>
+                  <Link className="btn btn-small" to={`/tasks/${oneNote.task}`}>
+                    Task
+                  </Link>{" "}
+                  <button
+                    className="btn btn-small btn-danger"
+                    onClick={() => handleDelete(oneNote._id)}
+                  >
                     Delete
                   </button>
                 </div>
